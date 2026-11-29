@@ -17,7 +17,6 @@ export default function useFilters(searchResults) {
     filters.value.length = 0;
     filters.value.push(filter);
   };
-
   const clearFilters = () => { filters.value = []; };
 
   onMounted(() => console.log('Mounted: useFilters'));

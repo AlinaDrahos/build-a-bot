@@ -9,7 +9,7 @@
       <div><button @click="applyFilters({ type: 'torsos' })">Filter for Torsos</button></div>
       <div><button @click="applyFilters({ type: 'bases' })">Filter for Bases</button></div>
       <div><button @click="clearFilters()">Clear Filters</button></div>
-      <div>Filters: {{ filters[0]?.type }}</div>
+      <div>Filters: {{ filters[0]?.type}}</div>
     </div>
   </div>
   <div>
