@@ -123,6 +123,8 @@ const selectedRobot = computed(() => ({
 //   border: selectedRobot.value.head.onSale ? '3px solid red' : '3px solid #aaa',
 // }));
 
+// const saleBorderClass = computed(() => (selectedRobot.value.head.onSale ? 'sale-border' : ''));
+
 const headBorderColor = computed(() => (selectedRobot.value.head.onSale ? 'red' : '#aaa'));
 
 const addToCart = () => {
@@ -213,6 +215,9 @@ const selectPreviousBaseIndex = () => {
   height: 200px;
   border: 3px solid #aaa;
 }
+// .sale-border {
+//   border: 3px solid red;
+// }
 
 .top.part {
   border: 3px solid v-bind(headBorderColor);
