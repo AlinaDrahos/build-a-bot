@@ -11,9 +11,9 @@
   </header>
   <main>
     <!-- <HomePage msg="Welcome to Your Vue.js App"/> -->
-     <div class="robot-builder">
+     <!-- <div class="robot-builder"> -->
       <RobotBuilder/>
-    </div>
+    <!-- </div> -->
   </main>
 
 </template>

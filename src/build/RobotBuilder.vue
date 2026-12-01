@@ -2,39 +2,19 @@
   <div class="content">
     <button class="add-to-cart" @click="addToCart()">Add To Cart</button>
     <div class="top-row">
-      <div  class="top part">
-        <div class="robot-name">
+       <div class="robot-name">
           {{ selectedRobot.head.title }}
           <span v-if="selectedRobot.head.onSale" class="sale">Sale!</span>
         </div>
-        <img :src="selectedRobot.head.imageUrl" alt="head" />
-        <button @click="selectPreviousHead()" class="prev-selector">&#9668;</button>
-        <button @click="selectNextHead()" class="next-selector">&#9658;</button>
-      </div>
+        <PartSelector :parts="availableParts.heads" position="top"/>
     </div>
     <div class="middle-row">
-      <div class="left part">
-        <img :src="selectedRobot.leftArm.imageUrl" alt="left arm" />
-        <button @click="selectPreviousLeftArm()" class="prev-selector">&#9650;</button>
-        <button @click="selectNextLeftArm()" class="next-selector">&#9660;</button>
-      </div>
-      <div class="center part">
-        <img :src="selectedRobot.torso.imageUrl" alt="torso" />
-        <button @click="selectPreviousTorso()" class="prev-selector">&#9668;</button>
-        <button @click="selectNextTorso()" class="next-selector">&#9658;</button>
-      </div>
-      <div class="right part">
-        <img :src="selectedRobot.rightArm.imageUrl" alt="right arm" />
-        <button @click="selectPreviousRightArm" class="prev-selector">&#9650;</button>
-        <button @click="selectNextRightArm" class="next-selector">&#9660;</button>
-      </div>
+        <PartSelector :parts="availableParts.arms" position="left"/>
+        <PartSelector :parts="availableParts.torsos" position="center"/>
+        <PartSelector :parts="availableParts.arms" position="right"/>
     </div>
     <div class="bottom-row">
-      <div class="bottom part">
-        <img :src="selectedRobot.base.imageUrl" alt="base" />
-        <button @click="selectPreviousBaseIndex()" class="prev-selector">&#9668;</button>
-        <button @click="selectNextBaseIndex()" class="next-selector">&#9658;</button>
-      </div>
+        <PartSelector :parts="availableParts.bases" position="bottom"/>
     </div>
   </div>
   <div>
@@ -59,25 +39,26 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue';
 import parts from '../data/parts';
+import PartSelector from './PartSelector.vue';
 import { toCurrency } from '../shared/formatters';
 
-/**
- * @param {number} index
-     * @param {number} length
-     */
-function getNextValidIndex(index, length) {
-  const incrementedIndex = index + 1;
-  return incrementedIndex > length - 1 ? 0 : incrementedIndex;
-}
+// /**
+//  * @param {number} index
+//      * @param {number} length
+//      */
+// function getNextValidIndex(index, length) {
+//   const incrementedIndex = index + 1;
+//   return incrementedIndex > length - 1 ? 0 : incrementedIndex;
+// }
 
-/**
-     * @param {number} index
-     * @param {number} length
-     */
-function getPreviousValidIndex(index, length) {
-  const deprecatedIndex = index - 1;
-  return deprecatedIndex < 0 ? length - 1 : deprecatedIndex;
-}
+// /**
+//      * @param {number} index
+//      * @param {number} length
+//      */
+// function getPreviousValidIndex(index, length) {
+//   const deprecatedIndex = index - 1;
+//   return deprecatedIndex < 0 ? length - 1 : deprecatedIndex;
+// }
 
 /**
  * @typedef {object} RobotPart
@@ -99,11 +80,11 @@ function getPreviousValidIndex(index, length) {
      * @property {RobotPart} base
      * @property {number} cost
      */
-const selectedHeadIndex = ref(0);
-const selectedLeftArmIndex = ref(0);
-const selectedTorsoIndex = ref(0);
-const selectedRightArmIndex = ref(0);
-const selectedBaseIndex = ref(0);
+// const selectedHeadIndex = ref(0);
+// const selectedLeftArmIndex = ref(0);
+// const selectedTorsoIndex = ref(0);
+// const selectedRightArmIndex = ref(0);
+// const selectedBaseIndex = ref(0);
 const availableParts = parts;
 
 /** @type {import('vue').Ref<CartRobot[]>} */
@@ -111,13 +92,13 @@ const cart = ref([]);
 
 onMounted(() => console.log('OnMountedExecuted'));
 
-const selectedRobot = computed(() => ({
-  head: availableParts.heads[selectedHeadIndex.value],
-  leftArm: availableParts.arms[selectedLeftArmIndex.value],
-  torso: availableParts.torsos[selectedTorsoIndex.value],
-  rightArm: availableParts.arms[selectedRightArmIndex.value],
-  base: availableParts.bases[selectedBaseIndex.value],
-}));
+const selectedRobot = ref({
+  head: {},
+  leftArm: {},
+  torso: {},
+  rightArm: {},
+  base: {},
+});
 
 // const headBorderStyle = computed(() => ({
 //   border: selectedRobot.value.head.onSale ? '3px solid red' : '3px solid #aaa',
@@ -144,66 +125,66 @@ const addToCart = () => {
 //     },
 
 // #region Part  Selector Methods
-const selectNextHead = () => {
-  selectedHeadIndex.value = getNextValidIndex(
-    selectedHeadIndex.value,
-    availableParts.heads.length,
-  );
-};
-const selectPreviousHead = () => {
-  selectedHeadIndex.value = getPreviousValidIndex(
-    selectedHeadIndex.value,
-    availableParts.heads.length,
-  );
-};
-const selectNextLeftArm = () => {
-  selectedLeftArmIndex.value = getNextValidIndex(
-    selectedLeftArmIndex.value,
-    availableParts.arms.length,
-  );
-};
-const selectPreviousLeftArm = () => {
-  selectedLeftArmIndex.value = getPreviousValidIndex(
-    selectedLeftArmIndex.value,
-    availableParts.arms.length,
-  );
-};
-const selectPreviousTorso = () => {
-  selectedTorsoIndex.value = getPreviousValidIndex(
-    selectedTorsoIndex.value,
-    availableParts.torsos.length,
-  );
-};
-const selectNextTorso = () => {
-  selectedTorsoIndex.value = getNextValidIndex(
-    selectedTorsoIndex.value,
-    availableParts.torsos.length,
-  );
-};
-const selectNextRightArm = () => {
-  selectedRightArmIndex.value = getNextValidIndex(
-    selectedRightArmIndex.value,
-    availableParts.arms.length,
-  );
-};
-const selectPreviousRightArm = () => {
-  selectedRightArmIndex.value = getPreviousValidIndex(
-    selectedRightArmIndex.value,
-    availableParts.arms.length,
-  );
-};
-const selectNextBaseIndex = () => {
-  selectedBaseIndex.value = getNextValidIndex(
-    selectedBaseIndex.value,
-    availableParts.bases.length,
-  );
-};
-const selectPreviousBaseIndex = () => {
-  selectedBaseIndex.value = getPreviousValidIndex(
-    selectedBaseIndex.value,
-    availableParts.bases.length,
-  );
-};
+// const selectNextHead = () => {
+//   selectedHeadIndex.value = getNextValidIndex(
+//     selectedHeadIndex.value,
+//     availableParts.heads.length,
+//   );
+// };
+// const selectPreviousHead = () => {
+//   selectedHeadIndex.value = getPreviousValidIndex(
+//     selectedHeadIndex.value,
+//     availableParts.heads.length,
+//   );
+// };
+// const selectNextLeftArm = () => {
+//   selectedLeftArmIndex.value = getNextValidIndex(
+//     selectedLeftArmIndex.value,
+//     availableParts.arms.length,
+//   );
+// };
+// const selectPreviousLeftArm = () => {
+//   selectedLeftArmIndex.value = getPreviousValidIndex(
+//     selectedLeftArmIndex.value,
+//     availableParts.arms.length,
+//   );
+// };
+// const selectPreviousTorso = () => {
+//   selectedTorsoIndex.value = getPreviousValidIndex(
+//     selectedTorsoIndex.value,
+//     availableParts.torsos.length,
+//   );
+// };
+// const selectNextTorso = () => {
+//   selectedTorsoIndex.value = getNextValidIndex(
+//     selectedTorsoIndex.value,
+//     availableParts.torsos.length,
+//   );
+// };
+// const selectNextRightArm = () => {
+//   selectedRightArmIndex.value = getNextValidIndex(
+//     selectedRightArmIndex.value,
+//     availableParts.arms.length,
+//   );
+// };
+// const selectPreviousRightArm = () => {
+//   selectedRightArmIndex.value = getPreviousValidIndex(
+//     selectedRightArmIndex.value,
+//     availableParts.arms.length,
+//   );
+// };
+// const selectNextBaseIndex = () => {
+//   selectedBaseIndex.value = getNextValidIndex(
+//     selectedBaseIndex.value,
+//     availableParts.bases.length,
+//   );
+// };
+// const selectPreviousBaseIndex = () => {
+//   selectedBaseIndex.value = getPreviousValidIndex(
+//     selectedBaseIndex.value,
+//     availableParts.bases.length,
+//   );
+// };
 // #endregion Part  Selector Methods
 
 </script>
