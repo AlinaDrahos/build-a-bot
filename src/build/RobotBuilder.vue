@@ -1,20 +1,41 @@
 <template>
   <div class="content">
-    <button class="add-to-cart" @click="addToCart()">Add To Cart</button>
+    <div class="preview">
+      <div class="preview-content">
+        <div class="top-row">
+          <img :src="selectedRobot.head.imageUrl" alt="selected Head"/>
+        </div>
+        <div class="middle-row">
+          <img :src="selectedRobot.leftArm.imageUrl" class="rotate-left" alt="selected Left Arm"/>
+          <img :src="selectedRobot.torso.imageUrl" alt="selected Torso"/>
+          <img :src="selectedRobot.rightArm.imageUrl" class="rotate-right"
+              alt="selected Right Arm"/>
+        </div>
+        <div class="bottom-row">
+          <img :src="selectedRobot.base.imageUrl" alt="selected Base"/>
+        </div>
+      </div>
+  <button class="add-to-cart" @click="addToCart()">Add To Cart</button>
+</div>
     <div class="top-row">
        <div class="robot-name">
           {{ selectedRobot.head.title }}
           <span v-if="selectedRobot.head.onSale" class="sale">Sale!</span>
         </div>
-        <PartSelector :parts="availableParts.heads" position="top"/>
+        <PartSelector :parts="availableParts.heads" position="top"
+          @partSelected="selectedRobot.head = $event"/>
     </div>
     <div class="middle-row">
-        <PartSelector :parts="availableParts.arms" position="left"/>
-        <PartSelector :parts="availableParts.torsos" position="center"/>
-        <PartSelector :parts="availableParts.arms" position="right"/>
+        <PartSelector :parts="availableParts.arms" position="left"
+        @partSelected="selectedRobot.leftArm = $event"/>
+        <PartSelector :parts="availableParts.torsos" position="center"
+          @partSelected="selectedRobot.torso = $event"/>
+        <PartSelector :parts="availableParts.arms" position="right"
+          @partSelected="selectedRobot.rightArm = $event"/>
     </div>
     <div class="bottom-row">
-        <PartSelector :parts="availableParts.bases" position="bottom"/>
+        <PartSelector :parts="availableParts.bases" position="bottom"
+          @partSelected="selectedRobot.base = $event"/>
     </div>
   </div>
   <div>
@@ -80,6 +101,14 @@ import { toCurrency } from '../shared/formatters';
      * @property {RobotPart} base
      * @property {number} cost
      */
+/**
+ * @typedef {object} SelectedRobot
+ * @property {RobotPart} head
+ * @property {RobotPart} leftArm
+ * @property {RobotPart} torso
+ * @property {RobotPart} rightArm
+ * @property {RobotPart} base
+ */
 // const selectedHeadIndex = ref(0);
 // const selectedLeftArmIndex = ref(0);
 // const selectedTorsoIndex = ref(0);
@@ -92,12 +121,13 @@ const cart = ref([]);
 
 onMounted(() => console.log('OnMountedExecuted'));
 
+/** @type {import('vue').Ref<SelectedRobot>} */
 const selectedRobot = ref({
-  head: {},
-  leftArm: {},
-  torso: {},
-  rightArm: {},
-  base: {},
+  head: availableParts.heads[0],
+  leftArm: availableParts.arms[0],
+  torso: availableParts.torsos[0],
+  rightArm: availableParts.arms[0],
+  base: availableParts.bases[0],
 });
 
 // const headBorderStyle = computed(() => ({
@@ -324,10 +354,34 @@ const addToCart = () => {
   position: relative;
 }
 
+.preview {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  width: 310px;
+  height: 310px;
+  padding: 5px;
+}
+
+.preview-content {
+  border: 1px solid #999;
+}
+
+.preview img {
+  width: 70px;
+  height: 70px;
+}
+
+.rotate-right {
+  transform: rotate(90deg);
+}
+
+.rotate-left {
+  transform: rotate(-90deg);
+}
 .add-to-cart{
   position: absolute;
-  right: 30px;
-  width:220px;
+  width: 310px;
   padding: 10px 20px;
   font-size: 16px;
 }

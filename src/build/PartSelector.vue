@@ -10,8 +10,22 @@
 <script setup>
 import { computed, ref } from 'vue';
 
+/**
+ * @typedef {Object} Part
+ * @property {number} id
+ * @property {string} title
+ * @property {string} description
+ * @property {string} imageUrl
+ * @property {string} type
+ * @property {number} cost
+ * @property {boolean} [onSale]
+ */
+
 const props = defineProps({
-  parts: { type: Array, required: true },
+  parts: {
+    type: /** @type {import('vue').PropType<Part[]>} */ (Array),
+    required: true,
+  },
   position: {
     type: String,
     required: true,
@@ -22,14 +36,30 @@ const props = defineProps({
   },
 });
 
+const emit = defineEmits({
+  partSelected: (/** @type {Part} */ part) => !!part,
+});
+
 const selectedPartIndex = ref(0);
 const selectedPart = computed(() => props.parts[selectedPartIndex.value]);
 
+emit('partSelected', selectedPart.value);
+
+/**
+ * @param {number} index
+ * @param {number} length
+ * @returns {number}
+ */
 function getPreviousValidIndex(index, length) {
   const deprecatedIndex = index - 1;
   return deprecatedIndex < 0 ? length - 1 : deprecatedIndex;
 }
 
+/**
+ * @param {number} index
+ * @param {number} length
+ * @returns {number}
+ */
 function getNextValidIndex(index, length) {
   const incrementedIndex = index + 1;
   return incrementedIndex > length - 1 ? 0 : incrementedIndex;
@@ -40,6 +70,7 @@ const selectNextPart = () => {
     selectedPartIndex.value,
     props.parts.length,
   );
+  emit('partSelected', selectedPart.value);
   console.log(selectedPart.value);
 };
 
