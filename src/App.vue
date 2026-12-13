@@ -30,6 +30,14 @@ export default {
     RobotBuilder,
     // ProductSearch,
   },
+  data() {
+    return {
+      userName: 'Alina',
+    };
+  },
+  provide: {
+    userName: 'Alina',
+  },
 };
 </script>
 

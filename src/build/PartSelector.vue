@@ -1,5 +1,6 @@
 <template>
   <div class="part" :class="position">
+    <div>User: {{ userName }}</div>
     <img :src="selectedPart.imageUrl" alt="part" />
     <button @click="selectPreviousPart()" class="prev-selector"></button>
     <button @click="selectNextPart()" class="next-selector"></button>
@@ -7,9 +8,24 @@
   </div>
 </template>
 
-<script setup>
-import { computed, ref } from 'vue';
+<!-- // <script>
+// export default {
+//   name: 'PartSelector',
+//   data() {
+//     return {
+//       selectedPartIndex: 0,
+//     };
+//   },
+//   inject: ['userName'],
+// };
+//</script> -->
 
+<script setup>
+import {
+  computed, ref, onUpdated, inject,
+} from 'vue';
+
+const userName = inject('userName');
 /**
  * @typedef {Object} Part
  * @property {number} id
@@ -45,6 +61,10 @@ const selectedPart = computed(() => props.parts[selectedPartIndex.value]);
 
 emit('partSelected', selectedPart.value);
 
+onUpdated(() => {
+  emit('partSelected', selectedPart.value);
+});
+
 /**
  * @param {number} index
  * @param {number} length
@@ -70,7 +90,6 @@ const selectNextPart = () => {
     selectedPartIndex.value,
     props.parts.length,
   );
-  emit('partSelected', selectedPart.value);
   console.log(selectedPart.value);
 };
 
